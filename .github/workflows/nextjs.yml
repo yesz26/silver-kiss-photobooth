@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silver Dreams ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    color: #626478;
+    background:
+      radial-gradient(circle at 20% 20%, #ffffff, transparent 35%),
+      radial-gradient(circle at 80% 70%, #d9d9ef, transparent 40%),
+      linear-gradient(135deg, #e7e7ee, #f8f7fb, #c9cbd9);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "✧ ୨୧ ☆ ✦ ♡ ✧ ☆";
+    position: fixed;
+    inset: 0;
+    font-size: 25px;
+    letter-spacing: 35px;
+    line-height: 100px;
+    color: #ffffffa0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+header {
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: #77788e;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: #77788e;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.tag {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #9999af;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 400;
+    font-style: italic;
+    color: #77788e;
+    margin: 15px;
+    text-shadow: 2px 3px 8px #ffffff;
+}
+
+.hero p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #9696a9;
+}
+
+.sparkle {
+    font-size: 22px;
+    color: white;
+}
+
+.main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.panel {
+    background: #ffffff75;
+    border: 1px solid white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 40px #77778d18;
+    backdrop-filter: blur(15px);
+}
+
+.panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-style: italic;
+    margin-bottom: 8px;
+    color: #77788e;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #a1a1b3;
+}
+
+.camera {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg,#c9cbd6,#eeeeF4);
+    border: 8px solid white;
+    border-radius: 13px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 20px #8888aa30;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    display: none;
+}
+
+#placeholder {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #88899e;
+    gap: 10px;
+    font-size: 12px;
+}
+
+#placeholder span {
+    font-size: 45px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+button {
+    border: 1px solid white;
+    padding: 12px 17px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ffffff,#d9d9e8);
+    color: #77788e;
+    font-family: 'Quicksand',sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #7777aa20;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #7777aa35;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.primary {
+    background: linear-gradient(135deg,#bfc1d3,#fdfcff);
+    flex: 1;
+}
+
+#status {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #9292a8;
+    text-align: center;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    font-size: 10px;
+    padding: 9px 13px;
+}
+
+.strip {
+    width: 190px;
+    margin: 15px auto;
+    padding: 13px;
+    background: #fff;
+    box-shadow: 0 8px 25px #77778825;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transform: rotate(1deg);
+}
+
+.strip img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    background: #e4e4ed;
+}
+
+.strip-label {
+    text-align: center;
+    font-family: 'Playfair Display',serif;
+    font-size: 14px;
+    font-style: italic;
+    color: #85859a;
+    padding: 5px;
+}
+
+.empty {
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 12px;
+    line-height: 2;
+    color: #aaaabb;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    font-family: 'Playfair Display',serif;
+    font-style: italic;
+    color: #9292a6;
+    font-size: 15px;
+}
+
+@media(max-width:700px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+    nav {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">silver dreams ♡</div>
+    <nav>
+        <a href="#booth">PHOTOBOOTH</a>
+        <a href="#gallery">GALLERY</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="sparkle">✧･ﾟ: *✧･ﾟ:*</div>
+    <div class="tag">A LITTLE PIECE OF THE 2000s</div>
+    <h1>Forever in a Flash.</h1>
+    <p>your memories, wrapped in silver & stardust ♡</p>
+    <div class="sparkle">୨୧ ☆ ୨୧</div>
+</section>
+
+<main class="main">
+
+<section class="panel" id="booth">
+    <div class="panel-title">The photobooth ✧</div>
+    <div class="subtitle">POSE • SMILE • CAPTURE</div>
+
+    <div class="camera">
+        <video id="video" autoplay playsinline></video>
+        <div id="placeholder">
+            <span>♡</span>
+            your camera is waiting...
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="primary" onclick="startCamera()">OPEN CAMERA ♡</button>
+        <button onclick="takePhoto()">CAPTURE ✧</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter" onclick="setFilter('none')">NORMAL</button>
+        <button class="filter" onclick="setFilter('grayscale(100%)')">B&W</button>
+        <button class="filter" onclick="setFilter('sepia(35%)')">VINTAGE</button>
+        <button class="filter" onclick="setFilter('saturate(1.5) contrast(1.1)')">Y2K</button>
+    </div>
+
+    <div id="status">♡ ready for your close-up?</div>
+</section>
+
+<section class="panel" id="gallery">
+    <div class="panel-title">Your little memories ♡</div>
+    <div class="subtitle">A PHOTO STRIP FULL OF MAGIC</div>
+
+    <div class="strip" id="strip">
+        <div class="empty" id="empty">
+            ✧<br>
+            Your photo strip will appear here.<br>
+            Take four pictures to begin!<br>
+            ♡
+        </div>
+        <div class="strip-label">silver dreams · 2000</div>
+    </div>
+
+    <div class="controls">
+        <button class="primary" onclick="downloadStrip()">DOWNLOAD STRIP ↓</button>
+        <button onclick="clearPhotos()">RESET ↻</button>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    made of memories, moonlight & a little glitter ✧
+    <br><br>
+    <span style="font-size:11px">© SILVER DREAMS ♡</span>
+</footer>
+
+<script>
+const video = document.getElementById("video");
+const placeholder = document.getElementById("placeholder");
+const statusText = document.getElementById("status");
+const strip = document.getElementById("strip");
+
+let stream = null;
+let photos = [];
+let currentFilter = "none";
+
+async function startCamera() {
+    try {
+        if (!navigator.mediaDevices?.getUserMedia) {
+            throw new Error("Camera needs HTTPS or localhost.");
+        }
+
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" },
+            audio: false
+        });
+
+        video.srcObject = stream;
+        video.style.display = "block";
+        video.style.filter = currentFilter;
+        placeholder.style.display = "none";
+
+        statusText.textContent = "✧ camera connected! looking dreamy ♡";
+    } catch (error) {
+        statusText.textContent = "♡ " + error.message;
+    }
+}
+
+function setFilter(filter) {
+    currentFilter = filter;
+    video.style.filter = filter;
+}
+
+async function takePhoto() {
+    if (!stream) {
+        statusText.textContent = "♡ Open your camera first!";
+        return;
+    }
+
+    statusText.textContent = "3... 2... 1... ✧";
+
+    await new Promise(resolve => setTimeout(resolve, 700));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 640;
+    canvas.height = 480;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.save();
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+    ctx.filter = currentFilter;
+    ctx.drawImage(video, 0, 0, 640, 480);
+    ctx.restore();
+
+    photos.push(canvas.toDataURL("image/jpeg", 0.9));
+
+    // Camera flash
+    document.body.style.background = "white";
+    setTimeout(() => {
+        document.body.style.background = "";
+    }, 120);
+
+    updateStrip();
+}
+
+function updateStrip() {
+    strip.innerHTML = "";
+
+    photos.forEach(photo => {
+        const img = document.createElement("img");
+        img.src = photo;
+        strip.appendChild(img);
+    });
+
+    const label = document.createElement("div");
+    label.className = "strip-label";
+    label.textContent = "silver dreams · 2000 ♡";
+    strip.appendChild(label);
+
+    statusText.textContent =
+        photos.length + "/4 memories captured ✧";
+
+    if (photos.length === 4) {
+        statusText.textContent = "♡ your photo strip is complete!";
+    }
+}
+
+function clearPhotos() {
+    photos = [];
+    strip.innerHTML = `
+      <div class="empty">
+        ✧<br>
+        Your photo strip will appear here.<br>
+        Take four pictures to begin!<br>
+        ♡
+      </div>
+      <div class="strip-label">silver dreams · 2000</div>
+    `;
+    statusText.textContent = "♡ fresh start!";
+}
+
+function downloadStrip() {
+    if (photos.length === 0) {
+        statusText.textContent = "♡ Take some pictures first!";
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = 500;
+    canvas.height = photos.length * 290 + 130;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, 500, canvas.height);
+
+    let loaded = 0;
+
+    photos.forEach((src, index) => {
+        const img = new Image();
+        img.onload = () => {
+            ctx.drawImage(img, 35, 25 + index * 290, 430, 250);
+            loaded++;
+
+            if (loaded === photos.length) {
+                ctx.fillStyle = "#85859a";
+                ctx.font = "italic 25px Georgia";
+                ctx.textAlign = "center";
+                ctx.fillText(
+                    "silver dreams ♡",
+                    250,
+                    canvas.height - 35
+                );
+
+                const link = document.createElement("a");
+                link.download = "silver-dreams-photostrip.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            }
+        };
+        img.src = src;
+    });
+}
+</script>
+
+</body>
+</html>
